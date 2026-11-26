@@ -3,70 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>VoyageDiesel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0E0B14; --bg-alt:#191225; --line:#2D2440;
-    --text:#EDE9F2; --text-dim:#9C93AD;
-    --accent:#8B5CF6; --accent-soft:#B197FC;
+    color-scheme:dark;
+    --bg:#0A0A0A; --panel:#150506; --red:#FF2A2A; --red-dark:#8A0F14;
+    --text:#F2E6E6; --dim:#B58C8C; --silver:#C9C9D1;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px); height:100%}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
-  body{margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased}
-  h1,h2{font-family:'Oswald',sans-serif; margin:0; letter-spacing:.01em}
+  html{scroll-behavior:smooth; scroll-padding-top:90px; height:100%}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'VT323',monospace; font-size:22px; line-height:1.3;
+    background-image:linear-gradient(var(--bg),var(--bg));
+  }
+  /* scanlines */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.25) 3px);
+  }
+  h1,h2,.px{font-family:'Press Start 2P',monospace; font-weight:400}
   a{color:inherit}
-  .wrap{max-width:960px; margin:0 auto; padding:0 24px}
-  :focus-visible{outline:2px solid var(--accent-soft); outline-offset:3px}
+  :focus-visible{outline:3px dashed var(--red); outline-offset:3px}
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
 
-  /* NAV */
-  nav{
-    position:sticky; top:0; z-index:10; background:rgba(14,11,20,.9); backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top,0px);
-  }
-  .navrow{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:960px; margin:0 auto}
-  .navbrand{font-family:'Oswald',sans-serif; font-size:18px; font-weight:600}
-  .navlinks{display:flex; gap:8px}
-  .navlinks a{
-    padding:8px 16px; border-radius:6px; text-decoration:none; font-size:14px; color:var(--text-dim);
-    transition:background .15s ease, color .15s ease;
-  }
-  .navlinks a:hover, .navlinks a:focus-visible{background:var(--bg-alt); color:var(--text)}
+  /* marquee */
+  .marquee{background:var(--red); color:#000; overflow:hidden; white-space:nowrap; border-bottom:4px solid #000; padding-top:env(safe-area-inset-top,0px)}
+  .marquee div{display:inline-block; padding:6px 0; animation:scroll 22s linear infinite; font-size:20px}
+  @keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
 
-  /* HERO */
-  .hero{min-height:80svh; display:flex; align-items:center; padding:60px 24px}
-  .hero-inner{max-width:960px; margin:0 auto; width:100%; display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center}
-  @media (max-width:700px){ .hero-inner{grid-template-columns:1fr} }
-  .kicker{font-size:13px; color:var(--accent-soft); margin-bottom:16px; letter-spacing:.02em}
-  .hero h1{font-size:clamp(48px,9vw,88px); font-weight:700; line-height:.95}
-  .hero p{font-size:17px; color:var(--text-dim); margin-top:18px; max-width:44ch}
+  /* nav */
+  nav{position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:4px solid var(--red-dark)}
+  .navrow{max-width:900px; margin:0 auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+  .brand{font-family:'Press Start 2P',monospace; font-size:12px; color:var(--red)}
+  .tabs{display:flex; gap:10px}
+  .tabs a{
+    font-family:'Press Start 2P',monospace; font-size:12px; text-decoration:none; padding:10px 14px;
+    background:var(--silver); color:#000;
+    border:3px solid; border-color:#fff #555 #555 #fff;
+  }
+  .tabs a:hover, .tabs a:focus-visible{background:var(--red); color:#000}
+  .tabs a:active{border-color:#555 #fff #fff #555}
+
+  /* hero */
+  .hero{padding:56px 20px}
+  .hero-inner{max-width:900px; margin:0 auto; display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center}
+  @media (max-width:720px){ .hero-inner{grid-template-columns:1fr} }
+  .hero h1{
+    font-size:min(calc((100vw - 76px) * 0.042), 34px); line-height:1.25; color:var(--red);
+    text-shadow:4px 4px 0 var(--red-dark); white-space:nowrap;
+  }
+  .cursor{display:inline-block; width:.55em; height:.9em; background:var(--red); margin-left:6px; vertical-align:-.05em; animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p{color:var(--dim); margin-top:22px; max-width:32ch; font-size:24px}
+  @media (max-width:720px){ .hero h1{font-size:calc((100vw - 40px) * 0.075)} }
+
   .photo-slot{
-    aspect-ratio:4/5; border-radius:12px; border:1px solid var(--line);
-    background:linear-gradient(160deg, var(--bg-alt), #120D1B);
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    aspect-ratio:4/5; background:var(--panel); border:4px solid var(--red);
+    box-shadow:8px 8px 0 var(--red-dark); overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background-image:linear-gradient(45deg,#1a0708 25%,transparent 25%,transparent 75%,#1a0708 75%),
+                     linear-gradient(45deg,#1a0708 25%,transparent 25%,transparent 75%,#1a0708 75%);
+    background-size:24px 24px; background-position:0 0,12px 12px;
   }
-  .photo-slot img{width:100%; height:100%; object-fit:cover; display:block}
-  .photo-slot span{color:var(--text-dim); font-size:14px; text-align:center; padding:24px}
+  .photo-slot img{width:100%; height:100%; object-fit:cover; display:block; image-rendering:pixelated}
+  .photo-slot span{background:var(--bg); border:3px solid var(--red); padding:14px; text-align:center; color:var(--dim); margin:16px}
 
-  section{padding:80px 0; border-top:1px solid var(--line)}
-  .label{font-size:13px; color:var(--accent-soft); margin-bottom:20px}
-  section h2{font-size:clamp(28px,5vw,40px); margin-bottom:16px}
-  section p{color:var(--text-dim); max-width:60ch; font-size:16px}
+  /* sections */
+  section.block{padding:56px 0}
+  .window{border:4px solid var(--red); background:var(--panel); box-shadow:8px 8px 0 var(--red-dark)}
+  .titlebar{
+    background:var(--red); color:#000; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;
+    font-family:'Press Start 2P',monospace; font-size:11px;
+  }
+  .titlebar i{font-style:normal; background:var(--silver); border:2px solid #000; padding:0 6px}
+  .window .body{padding:24px}
+  .window h2{font-size:clamp(14px,3.2vw,20px); line-height:1.5; margin-bottom:14px; color:var(--text)}
+  .window p{color:var(--dim); margin:0; max-width:52ch; font-size:24px}
 
-  footer{padding:32px 24px; text-align:center; color:var(--text-dim); font-size:13px; border-top:1px solid var(--line)}
+  footer{padding:28px 20px 36px; text-align:center; color:var(--dim); border-top:4px solid var(--red-dark); font-size:20px}
 </style>
 </head>
 <body>
 
+<div class="marquee" aria-hidden="true">
+  <div>★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★ VOYAGEDIESEL ★ PROD. VANILAZ ★&nbsp;</div>
+</div>
+
 <nav>
   <div class="navrow">
-    <span class="navbrand">VoyageDiesel</span>
-    <div class="navlinks">
+    <span class="brand">VOYAGEDIESEL</span>
+    <div class="tabs">
       <a href="#section-a">A</a>
       <a href="#section-b">B</a>
       <a href="#section-c">C</a>
@@ -74,40 +108,52 @@
   </div>
 </nav>
 
-<section class="hero" style="border-top:none">
+<header class="hero">
   <div class="hero-inner">
     <div>
-      <h1>VoyageDiesel</h1>
-      <p>Krótki opis tego, czym się zajmujesz — jedno lub dwa zdania, które od razu tłumaczą odwiedzającemu, gdzie trafił.</p>
+      <h1>VoyageDiesel<span class="cursor" aria-hidden="true"></span></h1>
+      <p>Krótki opis tego, czym się zajmujesz. Jedno lub dwa zdania.</p>
     </div>
     <div class="photo-slot">
-      <!-- Podmień poniższy <span> na <img src="twoje-zdjecie.jpg" alt="Opis zdjęcia"> -->
-      <span>Miejsce na zdjęcie<br>zamień ten blok na &lt;img src="twoje-zdjecie.jpg"&gt;</span>
+      <!-- Podmień poniższy <span> na: <img src="twoje-zdjecie.jpg" alt="Opis zdjęcia"> -->
+      <span>[ MIEJSCE NA ZDJĘCIE ]</span>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="section-a">
+  <div class="wrap">
+    <div class="window">
+      <div class="titlebar"><span>A.EXE</span><i>x</i></div>
+      <div class="body">
+        <h2>Tytuł sekcji A</h2>
+        <p>Tu wstawisz treść, którą chcesz pokazać po kliknięciu w zakładkę A.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="section-a">
+<section class="block" id="section-b">
   <div class="wrap">
-    <div class="label">ZAKŁADKA A</div>
-    <h2>Tytuł sekcji A</h2>
-    <p>Tu wstawisz treść, którą chcesz pokazać po kliknięciu w zakładkę A — np. opis usług, portfolio albo cokolwiek innego.</p>
+    <div class="window">
+      <div class="titlebar"><span>B.EXE</span><i>x</i></div>
+      <div class="body">
+        <h2>Tytuł sekcji B</h2>
+        <p>Tu wstawisz treść dla zakładki B.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="section-b">
+<section class="block" id="section-c">
   <div class="wrap">
-    <div class="label">ZAKŁADKA B</div>
-    <h2>Tytuł sekcji B</h2>
-    <p>Tu wstawisz treść dla zakładki B.</p>
-  </div>
-</section>
-
-<section id="section-c">
-  <div class="wrap">
-    <div class="label">ZAKŁADKA C</div>
-    <h2>Tytuł sekcji C</h2>
-    <p>Tu wstawisz treść dla zakładki C.</p>
+    <div class="window">
+      <div class="titlebar"><span>C.EXE</span><i>x</i></div>
+      <div class="body">
+        <h2>Tytuł sekcji C</h2>
+        <p>Tu wstawisz treść dla zakładki C.</p>
+      </div>
+    </div>
   </div>
 </section>
 
